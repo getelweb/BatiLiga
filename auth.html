@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Registro | Bati-Liga</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">BATI-LIGA</a>
+            <div class="ms-auto">
+                <a href="index.html" class="nav-link text-light">&larr; Volver al Inicio</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+        <div class="row w-100 justify-content-center align-items-stretch">
+            
+            <!-- Login Form -->
+            <div class="col-md-5 mb-4 animate-fade-up">
+                <div class="card auth-card h-100 border-0">
+                    <div class="card-header text-center bg-transparent border-0 pt-4 pb-0">
+                        <h3 class="text-gold fw-black mb-0" style="font-weight: 900; letter-spacing: 2px;">INICIAR SESIÓN</h3>
+                        <p class="text-muted small mt-2">Vuelve a la arena de combate</p>
+                    </div>
+                    <div class="card-body px-4 pb-4">
+                        <div id="loginError" class="alert alert-danger d-none small"></div>
+                        <form id="loginForm">
+                            <div class="mb-4">
+                                <label class="form-label">Email</label>
+                                <input type="email" id="loginEmail" class="form-control form-control-lg" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label">Contraseña</label>
+                                <input type="password" id="loginPassword" class="form-control form-control-lg" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg w-100 mt-2 py-3 rounded-pill text-uppercase" style="letter-spacing: 1px;">Entrar a la Arena</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Divider for Desktop -->
+            <div class="col-md-1 d-flex align-items-center justify-content-center d-none d-md-flex animate-fade-up delay-1">
+                <div style="width: 2px; height: 50%; background: linear-gradient(to bottom, transparent, var(--accent-red), transparent);"></div>
+            </div>
+
+            <!-- Register Form -->
+            <div class="col-md-5 mb-4 animate-fade-up delay-2">
+                <div class="card auth-card h-100 border-0">
+                    <div class="card-header text-center bg-transparent border-0 pt-4 pb-0">
+                        <h3 class="text-light fw-black mb-0" style="font-weight: 900; letter-spacing: 2px;">NUEVO RETADOR</h3>
+                        <p class="text-muted small mt-2">Crea tu cuenta para competir</p>
+                    </div>
+                    <div class="card-body px-4 pb-4">
+                        <div id="registerError" class="alert alert-danger d-none small"></div>
+                        <div id="registerSuccess" class="alert alert-success d-none small">¡Registro exitoso! Por favor, verifica tu email o inicia sesión.</div>
+                        <form id="registerForm">
+                            <div class="mb-3">
+                                <label class="form-label">Fighter Name (Usuario)</label>
+                                <input type="text" id="registerUsername" class="form-control form-control-lg" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" id="registerEmail" class="form-control form-control-lg" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Contraseña</label>
+                                <input type="password" id="registerPassword" class="form-control form-control-lg" minlength="6" required>
+                            </div>
+                            <button type="submit" class="btn btn-outline-gold btn-lg w-100 mt-2 py-3 rounded-pill text-uppercase" style="letter-spacing: 1px;">Crear Fighter</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Bati-Liga. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- App Scripts -->
+    <script src="js/supabase-client.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

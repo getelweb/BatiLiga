@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil | Bati-Liga</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">BATI-LIGA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="tournaments.html">Torneos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="ranking.html">Ranking</a></li>
+                    <li class="nav-item admin-only"><a class="nav-link text-warning" href="admin.html">Panel Admin</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item auth-only dropdown">
+                        <a class="nav-link dropdown-toggle text-gold fw-bold" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <span id="navUsername">Usuario</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="profile.html">Mi Perfil</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" id="logoutBtn">Cerrar Sesión</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="row auth-only">
+            
+            <!-- User Stats Card -->
+            <div class="col-md-4 mb-4">
+                <div class="card text-center h-100 border-danger">
+                    <div class="card-body py-5">
+                        <img src="https://ui-avatars.com/api/?name=Fighter&background=random&color=fff&size=128" alt="Avatar" class="rounded-circle mb-3 border border-3 border-danger">
+                        <h2 id="profileUsername" class="text-gold fw-bold">Jugador</h2>
+                        <span class="badge bg-danger fs-5 mb-3">Nivel <span id="profileLevel">0</span></span>
+                        
+                        <div class="row mt-4">
+                            <div class="col-4">
+                                <h4 id="profilePoints" class="text-light mb-0">0</h4>
+                                <small class="text-muted text-uppercase">Puntos</small>
+                            </div>
+                            <div class="col-4">
+                                <h4 id="profileWins" class="text-success mb-0">0</h4>
+                                <small class="text-muted text-uppercase">Victorias</small>
+                            </div>
+                            <div class="col-4">
+                                <h4 id="profileLosses" class="text-danger mb-0">0</h4>
+                                <small class="text-muted text-uppercase">Derrotas</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tournament History -->
+            <div class="col-md-8 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        📜 Historial de Torneos
+                    </div>
+                    <div class="card-body">
+                        <div id="profileHistory" class="list-group list-group-flush">
+                            <!-- Dynamic Content -->
+                            <p class="text-center py-3">Cargando...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="unauth-only text-center py-5">
+            <h2 class="text-danger">Acceso Denegado</h2>
+            <p>Debes iniciar sesión para ver tu perfil.</p>
+            <a href="auth.html" class="btn btn-outline-gold mt-3">Ir al Login</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Bati-Liga.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="js/supabase-client.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

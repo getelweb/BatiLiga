@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración | Bati-Liga</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+    <!-- Flatpickr CSS (Dark Theme) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg border-warning" style="border-bottom-width: 3px;">
+        <div class="container">
+            <a class="navbar-brand text-warning" href="index.html">BATI-LIGA <small class="text-light fs-6">ADMIN</small></a>
+            <div class="ms-auto">
+                <a href="index.html" class="nav-link text-light">&larr; Volver al Sitio</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container admin-only">
+        <div class="row">
+            
+            <!-- Create Tournament Form -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-warning">
+                    <div class="card-header bg-warning text-dark fw-bold">
+                        Crear Nuevo Torneo
+                    </div>
+                    <div class="card-body">
+                        <form id="createTournamentForm">
+                            <div class="mb-3">
+                                <label class="form-label">Nombre del Torneo</label>
+                                <input type="text" id="tName" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Fecha y Hora</label>
+                                <input type="text" id="tDate" class="form-control" placeholder="Elegir en el calendario..." required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Capacidad de Jugadores</label>
+                                <input type="number" id="tCapacity" class="form-control" min="2" max="128" value="16" required>
+                            </div>
+                            <button type="submit" class="btn btn-warning w-100 fw-bold">CREAR TORNEO</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Tournaments List -->
+            <div class="col-md-8 mb-4">
+                <div class="card h-100 border-warning">
+                    <div class="card-header bg-warning text-dark fw-bold">
+                        Gestión de Torneos
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Fecha</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminTournamentsList">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Participants Section (Hidden by default) -->
+            <div class="col-12 mt-4" id="participantsSection" style="display: none;">
+                <div class="card border-info">
+                    <div class="card-header bg-info text-dark fw-bold" id="manageParticipantsTitle">
+                        Participantes
+                    </div>
+                    <div class="card-body p-0" id="participantsList">
+                        <!-- Dynamic content filled via JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Unauth fallback -->
+    <div class="container unauth-only text-center py-5">
+        <h2 class="text-danger">Acceso Restringido</h2>
+        <p>Esta página es solo para administradores.</p>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- App Scripts -->
+    <script src="js/supabase-client.js"></script>
+    <script src="js/app.js"></script>
+    <!-- Flatpickr JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/es.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            flatpickr("#tDate", {
+                enableTime: true,
+                dateFormat: "Y-m-d H:i",
+                locale: "es",
+                time_24hr: false,
+                minDate: "today"
+            });
+        });
+    </script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
